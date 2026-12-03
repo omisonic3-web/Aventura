@@ -6,21 +6,21 @@ const htmlPath = path.join(root, 'index.html');
 if (!fs.existsSync(htmlPath)) throw new Error('index.html nu există în rădăcina proiectului.');
 
 const html = fs.readFileSync(htmlPath, 'utf8');
-const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(x => x[1]);
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]);
 if (!scripts.length) throw new Error('Nu a fost găsit scriptul aplicației.');
 for (const [index, source] of scripts.entries()) {
   try { new Function(source); }
   catch (error) { throw new Error('Eroare JavaScript în scriptul ' + (index + 1) + ': ' + error.message); }
 }
 
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(x => x[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(x => x[1]);
 const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 if (duplicates.length) throw new Error('ID-uri HTML duplicate: ' + duplicates.join(', '));
 
-const js = scripts.join('\\n');
-const staticAudio = [...new Set([...js.matchAll(/['"`](audio\\/[^'"`]+)['"`]/g)]
+const js = scripts.join('\n');
+const staticAudio = [...new Set([...js.matchAll(/['"\x60](audio\/[^'"\x60]+)['"\x60]/g)]
   .map(x => x[1])
-  .filter(file => !file.includes('${') && !file.endsWith('/')))];
+  .filter(file => !file.includes('$' + '{') && !file.endsWith('/')))];
 const missingStatic = staticAudio.filter(file => !fs.existsSync(path.join(root, file)));
 if (missingStatic.length) throw new Error('Fișiere audio lipsă: ' + missingStatic.join(', '));
 
