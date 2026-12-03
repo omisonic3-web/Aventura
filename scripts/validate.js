@@ -47,6 +47,18 @@ for (const guide of [
   'faith-rugaciuni','faith-povesti','faith-biserica','faith-colinde','faith-jocuri',
   'faith-fapte','faith-ghid','context-album','context-fise','context-programare'
 ]) expected.push('audio/ghid-context/' + guide + '.mp3');
+for (const file of [
+  'inger-ingerasul-meu','tatal-nostru','nascatoare-de-dumnezeu','rugaciune-dimineata',
+  'rugaciune-seara','rugaciune-inainte-de-masa','rugaciune-dupa-masa','rugaciune-invatatura',
+  'poveste-facerea-lumii','poveste-arca-lui-noe','poveste-nasterea-domnului',
+  'poveste-inmultirea-painilor','sfant-nicolae-copii','sfant-gherghe-curaj',
+  'ghid-biserica-icoane-candela-clopot'
+]) expected.push('audio/credinta/' + file + '.mp3');
+for (const file of [
+  'colind-steaua-sus-rasare','colind-o-ce-veste-minunata','colind-astazi-s-a-nascut-hristos',
+  'cantare-hristos-a-inviat','colind-domn-domn-sa-naltam'
+]) expected.push('audio/credinta/' + file + '.wav');
+for (const file of ['robo-eroare','robo-succes']) expected.push('audio/codulete/' + file + '.mp3');
 
 const missingExpected = [...new Set(expected.filter(file => !fs.existsSync(path.join(root, file))))];
 if (missingExpected.length) throw new Error('Fișiere audio dinamice lipsă: ' + missingExpected.join(', '));
