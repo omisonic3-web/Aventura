@@ -37,7 +37,7 @@ Cu Node.js instalat, rulează:
 node scripts/validate.js
 ```
 
-Verificarea controlează sintaxa JavaScript, ID-urile HTML duplicate și existența fișierelor audio folosite de aplicație. GitHub Actions rulează aceeași verificare la actualizări și la pull request-uri.
+Verificarea controlează sintaxa JavaScript, ID-urile HTML duplicate și existența fișierelor audio folosite de aplicație. Este configurat și un workflow GitHub Actions pentru verificare la push și la pull request.
 
 ## Structură
 
