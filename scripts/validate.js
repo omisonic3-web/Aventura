@@ -65,6 +65,8 @@ if (missingExpected.length) throw new Error('Fișiere audio dinamice lipsă: ' +
 
 if (!html.includes('semitones=[0,2,4,5,7,9,11]')) throw new Error('Rezerva pianului nu folosește gama Do major.');
 
+if (!html.includes("try{saved=localStorage.getItem('miciiDrawing')||''}catch(e){}")) throw new Error('Imprimarea fișelor trebuie să funcționeze și când stocarea locală este indisponibilă.');
+
 const regressions = [
   ['cale veche pentru forme', 'audio/descopera/forme/'],
   ['apel greșit pentru pian', 'speak(b.textContent,{do:'],
