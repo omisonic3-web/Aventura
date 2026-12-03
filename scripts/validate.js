@@ -18,9 +18,11 @@ const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== ind
 if (duplicates.length) throw new Error('ID-uri HTML duplicate: ' + duplicates.join(', '));
 
 const js = scripts.join('\n');
-const staticAudio = [...new Set([...js.matchAll(/['"\x60](audio\/[^'"\x60]+)['"\x60]/g)]
-  .map(x => x[1])
-  .filter(file => !file.includes('$' + '{') && !file.endsWith('/')))];
+const staticAudio = [...new Set(
+  [...js.matchAll(/['"\x60](audio\/[^'"\x60]+)['"\x60]/g)]
+    .map(x => x[1])
+    .filter(file => !file.includes('$' + '{') && !file.endsWith('/') && !file.endsWith('-'))
+)];
 const missingStatic = staticAudio.filter(file => !fs.existsSync(path.join(root, file)));
 if (missingStatic.length) throw new Error('Fișiere audio lipsă: ' + missingStatic.join(', '));
 
