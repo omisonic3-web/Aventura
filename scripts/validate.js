@@ -63,6 +63,8 @@ for (const file of ['robo-eroare','robo-succes']) expected.push('audio/codulete/
 const missingExpected = [...new Set(expected.filter(file => !fs.existsSync(path.join(root, file))))];
 if (missingExpected.length) throw new Error('Fișiere audio dinamice lipsă: ' + missingExpected.join(', '));
 
+if (!html.includes('semitones=[0,2,4,5,7,9,11]')) throw new Error('Rezerva pianului nu folosește gama Do major.');
+
 const regressions = [
   ['cale veche pentru forme', 'audio/descopera/forme/'],
   ['apel greșit pentru pian', 'speak(b.textContent,{do:'],
