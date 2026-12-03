@@ -67,6 +67,12 @@ if (!html.includes('semitones=[0,2,4,5,7,9,11]')) throw new Error('Rezerva pianu
 
 if (!html.includes("try{saved=localStorage.getItem('miciiDrawing')||''}catch(e){}")) throw new Error('Imprimarea fișelor trebuie să funcționeze și când stocarea locală este indisponibilă.');
 
+if (!html.includes("window.onafterprint=()=>{document.body.classList.remove('print-single');sheets.forEach((el,i)=>el.classList.toggle('print-hidden',previous[i]));window.onafterprint=null}")) throw new Error('Imprimarea unei singure fișe trebuie să restaureze vizibilitatea inițială după printare.');
+if (!html.includes('aria-label="Alege culoarea ${x}"')) throw new Error('Butoanele paletei trebuie să aibă nume accesibile.');
+if (!html.includes("aria-label=\\"Carte ascunsă, poziția ${i+1}\\"")) throw new Error('Cărțile de memorie trebuie să aibă etichete accesibile.');
+if (!html.includes("let hasState=false;try{hasState=!!localStorage.getItem('miciiState')}catch(err){}")) throw new Error('Închiderea ferestrei de întâmpinare nu trebuie să depindă de accesul la localStorage.');
+
+
 const regressions = [
   ['cale veche pentru forme', 'audio/descopera/forme/'],
   ['apel greșit pentru pian', 'speak(b.textContent,{do:'],
